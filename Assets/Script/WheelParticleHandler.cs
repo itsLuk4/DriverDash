@@ -10,7 +10,7 @@ public class WheelParticleHandler : MonoBehaviour
 
     void Awake()
     {
-        
+
         topDownCarController = GetComponentInParent<TopDownCarController>();
 
         particleSystemSmoke = GetComponentInParent<ParticleSystem>();
@@ -30,15 +30,15 @@ public class WheelParticleHandler : MonoBehaviour
 
         if (topDownCarController.IsTireScreeching(out float lateralVelocity, out bool isBraking))
         {
-            // ---- if the car tires are screeching then we'll emitt smoke. If the player is braking then emitt a lot of smoke ----
+            // ---- if the car tires are screeching then it will emit smoke. If the player is braking then emit a lot of smoke ----
             if (isBraking)
             {
-                particleEmissionRate = 30;
+                particleEmissionRate = 40; // changed from 30
             }
-            // ---- if the player is drifting emitt smoke based on how much the player is drifting
+            // ---- if the player is drifting emit smoke based on how much the player is drifting
             else
             {
-                particleEmissionRate = Mathf.Abs(lateralVelocity) * 20;
+                particleEmissionRate = Mathf.Abs(lateralVelocity) * 25; // changed from 20
             }
         }
     }

@@ -13,7 +13,7 @@ public class TopDownCarController : MonoBehaviour
     public float maxSpeed = 20;
 
     [Header("Audio")]
-    [SerializeField] SoundManager soundManager;
+    [SerializeField] CarSFXHandler soundManager;
 
     [Header("Steering")]
     // Local variables
@@ -54,20 +54,6 @@ public class TopDownCarController : MonoBehaviour
 
     void ApplyEngineForce()
     {
-
-        // ---- Engine sounds logic ----
-        if (soundManager != null)
-        {
-            if (accelerationInput != 0 && !soundManager.IsEnginePlaying())
-            {
-                soundManager.StartEngineSound();
-            }
-            else if (accelerationInput == 0 && soundManager.IsEnginePlaying())
-            {
-                soundManager.StopEngineSound();
-            }
-        }
-
         // ---- Calculate how much "forward" we are going in terms of the direction of our velocity ---- 
         velocityVsUp = Vector2.Dot(transform.up, carRigidbody2D.linearVelocity);
 
@@ -112,7 +98,7 @@ public class TopDownCarController : MonoBehaviour
     void ApplySteering()
     {
         // ---- Limit the cars ability to turn when moving slowly ---- 
-        float minSpeedBeforeAllowTurningFactor = (carRigidbody2D.linearVelocity.magnitude / 8);
+        float minSpeedBeforeAllowTurningFactor = (carRigidbody2D.linearVelocity.magnitude / 9.25f); // changed from 8
         minSpeedBeforeAllowTurningFactor = Mathf.Clamp01(minSpeedBeforeAllowTurningFactor);
 
         // ---- Update the rotation angle based on input ---- 
@@ -124,9 +110,9 @@ public class TopDownCarController : MonoBehaviour
 
     void KillOrthogonalVelocity()
     {
-        // ---- calculates how much forward velocity the car has; by taking the transform up with te Vetor.Dot  ---- 
+        // ---- calculates how much forward velocity the car has; by taking the transform up with te Vector.Dot  ---- 
         Vector2 forwardVelocity = transform.up * Vector2.Dot(carRigidbody2D.linearVelocity, transform.up);
-        // ---- calculates how much right velocity the car has; by taking the transform up with te Vetor.Dot ---- 
+        // ---- calculates how much right velocity the car has; by taking the transform up with te Vector.Dot ---- 
         Vector2 rightVelocity = transform.right * Vector2.Dot(carRigidbody2D.linearVelocity, transform.right);
 
         // the result formula
@@ -152,13 +138,18 @@ public class TopDownCarController : MonoBehaviour
         }
         
         // ---- if player has a lot of side movement then the tires should be screeching ----
-        if (Mathf.Abs(GetLateralVelocity()) > .2f)
+        if (Mathf.Abs(GetLateralVelocity()) > .455f) // change from .2f
         {
             return true;
         }
 
         return false;
 
+    }
+
+    public float GetVelocityMagnitude()
+    {
+        return carRigidbody2D.linearVelocity.magnitude;
     }
 
     public void SetInputVector(Vector2 inputVector)

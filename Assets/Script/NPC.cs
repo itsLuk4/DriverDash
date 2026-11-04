@@ -6,12 +6,13 @@ public class NPC : MonoBehaviour
     [SerializeField] Animator animator;
 
     [Header("Settings")]
-    private bool hasReceivedPackage = false;
+    private bool hasReceivedPackage;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        
         // ---------- Check if player (with Package component) collides with this NPC ----------
-        Package playerPackage = collision.GetComponent<Package>();
+        Package playerPackage = collision.GetComponentInParent<Package>();
 
         if (playerPackage != null && playerPackage.hasPackage && !hasReceivedPackage)
         {

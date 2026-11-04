@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 5649590537909574514}
   - component: {fileID: 6160527610357953670}
   - component: {fileID: 3747134036002347270}
-  m_Layer: 0
+  - component: {fileID: 7542164150980839079}
+  m_Layer: 3
   m_Name: SpeedBoost
   m_TagString: Boost
   m_Icon: {fileID: 0}
@@ -161,6 +162,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloatingEffect
   speed: 1.5
   height: 0.045
+--- !u!95 &7542164150980839079
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8856585743425170332}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0309a565e38e60c4aa04d6911c4700a2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &4123051314603014741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -172,6 +195,10 @@ PrefabInstance:
     - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_Name
       value: Shine_Smaller Variant (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3097214926059008601, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_LocalPosition.x
@@ -235,6 +262,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shine_
       objectReference: {fileID: 0}
+    - target: {fileID: 1657599918614790875, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4434325566668178413, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.086
@@ -296,6 +327,10 @@ PrefabInstance:
     - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_Name
       value: Shine_Smaller
+      objectReference: {fileID: 0}
+    - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3097214926059008601, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_LocalPosition.x
@@ -359,6 +394,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shine_ (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1657599918614790875, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4434325566668178413, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.051
@@ -420,6 +459,10 @@ PrefabInstance:
     - target: {fileID: 596796433954917506, guid: af80c5e59e5c46042b999b5f182fa82f, type: 3}
       propertyPath: m_Name
       value: Shine_Small (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 596796433954917506, guid: af80c5e59e5c46042b999b5f182fa82f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4179206664322166368, guid: af80c5e59e5c46042b999b5f182fa82f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -483,6 +526,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shine_Small
       objectReference: {fileID: 0}
+    - target: {fileID: 596796433954917506, guid: af80c5e59e5c46042b999b5f182fa82f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4179206664322166368, guid: af80c5e59e5c46042b999b5f182fa82f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.099
@@ -545,6 +592,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shine_ (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1657599918614790875, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4434325566668178413, guid: 14d838c725374c9459d1bc04a23d0761, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.055
@@ -606,6 +657,10 @@ PrefabInstance:
     - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_Name
       value: Shine_Smaller Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 1967015240403816635, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3097214926059008601, guid: 811449aa5e2ed704a94f51575c3cb849, type: 3}
       propertyPath: m_LocalPosition.x
