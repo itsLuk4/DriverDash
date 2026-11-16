@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatingEffect
   speed: 1.5
-  height: 0.045
+  height: 0.015
 --- !u!95 &7542164150980839079
 Animator:
   serializedVersion: 7

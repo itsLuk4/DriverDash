@@ -10,13 +10,13 @@ public class ItemSFX : MonoBehaviour
     public AudioClip boostCollectibleSound;
     public AudioClip pickupCollectibleSound;
 
-    public void PlayBoostSounds()
-    {
-        itemCollectionSound.PlayOneShot(boostCollectibleSound);
-    }
+    //public void PlayBoostSounds()
+    //{
+    //    itemCollectionSound.PlayOneShot(boostCollectibleSound);
+    //}
 
-    public void PlayPizzaSounds()
-    {
-        itemCollectionSound.PlayOneShot(pickupCollectibleSound);
-    }
+    //public void PlayPizzaSounds()
+    //{
+    //    itemCollectionSound.PlayOneShot(pickupCollectibleSound);
+    //}
 }

@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 using System;
 // this is used for couritines
 using System.Collections;
-using UnityEngine.Windows;
 
 public class Dialogue : MonoBehaviour
 {
@@ -34,9 +33,6 @@ public class Dialogue : MonoBehaviour
 
     private void Update()                       
     {
-        // if the player close enough to interact and if not it dissapears
-        InteractPrompt.SetActive(canInteract);
-
         if (canInteract && !isInteracting && Keyboard.current.eKey.isPressed)
         {
             StartDialogue();
@@ -46,6 +42,12 @@ public class Dialogue : MonoBehaviour
         {
             NextLine();
         }
+    }
+
+    private void CanInteract(bool value)
+    {
+        canInteract = value;
+        InteractPrompt.SetActive(value);
     }
 
     private IEnumerator WriteLine()
@@ -87,7 +89,7 @@ public class Dialogue : MonoBehaviour
 
     private void StartDialogue()
     {
-        canInteract = false;
+        CanInteract(false);
         isInteracting = true;
 
         FreezePlayer(true);
@@ -100,9 +102,9 @@ public class Dialogue : MonoBehaviour
         StartCoroutine(WriteLine());
     }
 
-    public void StartCustomeDialogue(string customText)
+    public void StartCustomDialogue(string customText)
     {
-        canInteract = false;
+        CanInteract(false);
         isInteracting = true;
         FreezePlayer(true);
         DialogueText.text = "";
@@ -125,9 +127,10 @@ public class Dialogue : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("Player") && !isInteracting)
+
+        if (collision.CompareTag("Player") && !isInteracting)
         {
-            canInteract = true;
+            CanInteract(true);
         }
     }
 
@@ -135,7 +138,7 @@ public class Dialogue : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            canInteract = false;
+            CanInteract(false);
         }
     }
 }

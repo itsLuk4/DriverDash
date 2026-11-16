@@ -4,6 +4,7 @@ public class Package : MonoBehaviour
 {
     [Header("Package Settings")]
     internal bool hasPackage;
+    public PackageType carriedItem;
     [SerializeField] float delay = .5f;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -14,8 +15,13 @@ public class Package : MonoBehaviour
             Debug.Log("Picked up package");
             hasPackage = true;
 
+            if (collision.TryGetComponent<FloatingEffect>(out FloatingEffect type))
+            {
+                carriedItem = type.itemType;
+            }
+
+            ItemSFX itemSFX = GetComponent<ItemSFX>();
             // ---- Play sound ----
-            var itemSFX = GetComponent<ItemSFX>();
             if (itemSFX != null && itemSFX.pickupCollectibleSound != null)
             {
                 AudioSource.PlayClipAtPoint(itemSFX.pickupCollectibleSound, collision.transform.position);
@@ -36,6 +42,7 @@ public class Package : MonoBehaviour
     public void ResetPackage()
     {
         hasPackage = false;
+        carriedItem = PackageType.None;
     }
 }
 
