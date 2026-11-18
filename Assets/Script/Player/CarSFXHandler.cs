@@ -93,7 +93,6 @@ public class CarSFXHandler : MonoBehaviour
     {
         // ---- get the relative velocity of the collision
         float relativeVelocity = collision.relativeVelocity.magnitude;
-
         float volume = relativeVelocity * 0.1f;
 
         // ---- namespace used because of system/unity different usage of class Random ----
