@@ -12,10 +12,39 @@ public class Package : MonoBehaviour
     [Header("Float Settings")]
     [SerializeField] float delay = .5f;
 
-    [Header("Challenges")]
+    [Header("Challenge settings")]
     public GameObject challengeBox;
-    [SerializeField] TextMeshProUGUI counter;
-    int burgerHit = 0;
+    [SerializeField] internal TextMeshProUGUI counter;
+    internal int burgerHit = 5;
+    internal float pizzaHealth = 100;
+    float pizzaDamagePerSecond = 15;
+    internal float icecreamCold = -100;
+    float icecreamDamagePerSecond = 7;
+
+    [Header("Components")]
+    TopDownCarController carController;
+    Boosts boost;
+
+    private void Awake()
+    {
+        carController = GetComponent<TopDownCarController>();
+        boost = GetComponent<Boosts>();
+    }
+
+    private void FixedUpdate()
+    {
+        if (carriedItem == PackageType.Pizza && carController.IsTireScreeching
+            (out float lateralVelocity, out bool isBraking))
+        {
+            pizzaHealth -= Time.deltaTime * pizzaDamagePerSecond;
+            counter.text = $"Pizza health: {Mathf.RoundToInt(pizzaHealth)}%";
+        }
+        else if (carriedItem == PackageType.IceCream && boost.hasBoost)
+        {
+            icecreamCold += Time.deltaTime * icecreamDamagePerSecond;
+            counter.text = $"Ice-cream temperature: {Mathf.RoundToInt(icecreamCold)}°C";
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -29,13 +58,23 @@ public class Package : MonoBehaviour
             if (collision.TryGetComponent<FloatingEffect>(out FloatingEffect type))
             {
                 carriedItem = type.itemType;
+                Debug.Log($"Item: {carriedItem}.");
             }
 
             if (carriedItem == PackageType.Burger)
             {
                 challengeBox.SetActive(true);
-                counter.text = $"Burger Hits: ";
-
+                counter.text = $"Burger Hits: {burgerHit}";
+            }
+            else if (carriedItem == PackageType.Pizza)
+            {
+                challengeBox.SetActive(true);
+                counter.text = $"Pizza health: {pizzaHealth}%";
+            }
+            else if (carriedItem == PackageType.IceCream)
+            {
+                challengeBox.SetActive(true);
+                counter.text = $"Cool meter: {icecreamCold}°C";
             }
 
             ItemSFX itemSFX = GetComponent<ItemSFX>();
@@ -56,16 +95,16 @@ public class Package : MonoBehaviour
         }
     }
 
-    // on collision counter for burger challenge
+    // ---- on collision counter for burger challenge ----
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (hasPackage && carriedItem == PackageType.Burger)
         {
-            burgerHit ++;
+            burgerHit --;
             counter.text = $"Burger Hits: {burgerHit}";
         }
         // ---- after 3 hits challenge fails ----
-        if (burgerHit >= 3)
+        if (burgerHit <= 0)
         {
             // ---- getting component ----
             Dialogue dialogue = GetComponent<Dialogue>();
@@ -74,7 +113,7 @@ public class Package : MonoBehaviour
             // ---- losing challenge code ----
             carriedItem = PackageType.None;
             hasPackage = false;
-            burgerHit = 0;
+            burgerHit = 3;
             counter.text = "Burger busted!";
             AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, collision.transform.position);
             StartCoroutine(HideMessage());
@@ -93,7 +132,9 @@ public class Package : MonoBehaviour
     {
         hasPackage = false;
         carriedItem = PackageType.None;
-        burgerHit = 0;
+        burgerHit = 5;
+        pizzaHealth = 100;
+        icecreamCold = -100;
     }
 }
 

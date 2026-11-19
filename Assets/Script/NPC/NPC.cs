@@ -7,6 +7,7 @@ public class NPC : MonoBehaviour
     [Header("Components")]
     [SerializeField] Animator animatorRaccoon;
     [SerializeField] Animator animatorFrog;
+    [SerializeField] Animator animatorPenguin;
     [SerializeField] Dialogue dialogue;
     //[SerializeField] Dialogue dialoguePenguin;
     public PackageType wantedItem;
@@ -27,26 +28,70 @@ public class NPC : MonoBehaviour
 
     private void DeliverPackage(Package playerPackage)
     {
+        if (wantedItem != playerPackage.carriedItem)
+        {
+            return;
+        }
+
         hasReceivedPackage = true;
-        // needs to have more choices for three NPC's
+
+        // ----
         if (wantedItem == PackageType.Pizza) // frog
         {
             animatorFrog.SetBool("hasPackage", true);
+
+            // ---- dialog difference ----
+            if (playerPackage.pizzaHealth < 30)
+            {
+                dialogue.StartCustomDialogue("This pizza looks really in bad shape. Thanks... I guess.");
+            }
+            else if (playerPackage.pizzaHealth < 60)
+            {
+                dialogue.StartCustomDialogue("It looks...edible.");
+                dialogue.StartCustomDialogue("Thanks.");
+            }
+            else
+            {
+                dialogue.StartCustomDialogue("What a great looking pizza!");
+            }
         }
         else if (wantedItem == PackageType.Burger) // raccoon
         {
-            hasReceivedPackage = true;
             animatorRaccoon.SetBool("hasPackage", true);
+
+            // ---- dialog difference ----
+            if (playerPackage.burgerHit == 1)
+            {
+                dialogue.StartCustomDialogue("This burger doesn't seem right...");
+            }
+            else
+            {
+                dialogue.StartCustomDialogue("Awesome looking burger!");
+            }
+            
         }
         else if (wantedItem == PackageType.IceCream) // penguin
         {
-            hasReceivedPackage = true;
-            // animatorRaccoon.SetBool("hasPackage", true);
-        }
-        dialogue.StartCustomDialogue($"Thank you for the {wantedItem}!");
-        Debug.Log("Package delivered to NPC");
+            animatorPenguin.SetBool("hasPackage", true);
 
-        playerPackage.hasPackage = false;
+            if (playerPackage.icecreamCold > -35)
+            {
+                dialogue.StartCustomDialogue("Amm... Bro. This looks more like a poridge ice-cream.\n" +
+                    "Not your best moment.");
+            }
+            else if (playerPackage.icecreamCold > -60)
+            {
+                dialogue.StartCustomDialogue("Is it just me or is this ice-cream a bit droopy?");
+            }
+            else
+            {
+                dialogue.StartCustomDialogue("Now thats, what I'm talking about! Delicious!");
+            }
+        }
+
+        StartCoroutine(playerPackage.HideMessage());
+        Debug.Log("Package delivered to NPC");
+        playerPackage.ResetPackage();
     }
     
 }

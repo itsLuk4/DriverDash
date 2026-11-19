@@ -279,7 +279,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c97cfd24342c88c4cbcb969a5594fc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
-  animatorRaccoon: {fileID: 6007135199811448890, guid: c313b64312e00ad49a933d516c9df0e1, type: 3}
+  animatorRaccoon: {fileID: 0}
   animatorFrog: {fileID: 137083899059073574}
+  animatorPenguin: {fileID: 0}
   dialogue: {fileID: 7160455653181294633}
   wantedItem: 1

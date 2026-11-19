@@ -18,7 +18,7 @@ public class Boosts : MonoBehaviour
     [Header("Other")]
     private float originalFactor;
     private float originalMaxSpeed;
-    private bool hasBoost;
+    internal bool hasBoost;
 
     private void Awake()
     {
