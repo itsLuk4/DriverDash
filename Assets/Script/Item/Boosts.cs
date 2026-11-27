@@ -10,11 +10,14 @@ public class Boosts : MonoBehaviour
     [Header("Boost Settings")]
     // ---- how much faster ----
     public float boostMultiplier = 1.5f;
+    public float respawnTime = 10f;
     // ---- seconds ----
     public float boostDuration = 3f; 
 
     [Header("Components")]
     private TopDownCarController car;
+    GameObject currentBoost;
+
     [Header("Other")]
     private float originalFactor;
     private float originalMaxSpeed;
@@ -31,8 +34,12 @@ public class Boosts : MonoBehaviour
         
         if (collision.CompareTag("Boost") && !hasBoost)
         {
+            // ---- reference and position -----
+            currentBoost = collision.gameObject;
+
             Debug.Log("Speed boost collected!");
             hasBoost = true;
+
 
             // ---- Play sounds ----
             var itemSFX = GetComponent<ItemSFX>();
@@ -47,10 +54,18 @@ public class Boosts : MonoBehaviour
                 itemnAnimator.SetBool("isDestroy", true);
             }
 
-            Destroy(collision.gameObject, 0.3f);
+            // ---- hides the game object ----
+            currentBoost.SetActive(false);
 
             // ---- searches child particle system ----
-            GetComponentInChildren<ParticleSystem>().Play();
+            foreach (var particle in GetComponentsInChildren<ParticleSystem>())
+            {
+                if (particle.name == "FireBoost")
+                {
+                    particle.Play();
+                    break;
+                }
+            }
 
             // ---- Apply boost ----
             car.accelerationFactor *= boostMultiplier;
@@ -58,7 +73,8 @@ public class Boosts : MonoBehaviour
 
             /* ---- Calls "ResetBoost" after the given number of 
                seconds without needing a coroutine ----       */
-            Invoke(nameof(ResetBoost), boostDuration); 
+            Invoke(nameof(ResetBoost), boostDuration);
+            Invoke(nameof(RespawnItem), respawnTime);
         }
     }
     private void ResetBoost()
@@ -69,7 +85,22 @@ public class Boosts : MonoBehaviour
             car.maxSpeed = originalMaxSpeed;
 
             // ---- Allow next pickup ----
-            hasBoost = false; 
+            hasBoost = false;
+        }
+    }
+
+    void RespawnItem()
+    {
+        if (currentBoost != null)
+        {
+            currentBoost.SetActive(true);
+
+
+            // reset animation state
+            if (currentBoost.TryGetComponent<Animator>(out var animator))
+            {
+                animator.SetBool("isDestroy", false);
+            }
         }
     }
 

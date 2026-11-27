@@ -17,18 +17,22 @@ public class Package : MonoBehaviour
     [SerializeField] internal TextMeshProUGUI counter;
     internal int burgerHit = 5;
     internal float pizzaHealth = 100;
-    float pizzaDamagePerSecond = 15;
+    float pizzaDamagePerSecond = 30;
     internal float icecreamCold = -100;
     float icecreamDamagePerSecond = 7;
 
     [Header("Components")]
     TopDownCarController carController;
     Boosts boost;
+    Dialogue dialogue;
+    ItemSFX itemSFX;
 
     private void Awake()
     {
         carController = GetComponent<TopDownCarController>();
         boost = GetComponent<Boosts>();
+        dialogue = GetComponent<Dialogue>();
+        itemSFX = GetComponent<ItemSFX>();
     }
 
     private void FixedUpdate()
@@ -38,11 +42,30 @@ public class Package : MonoBehaviour
         {
             pizzaHealth -= Time.deltaTime * pizzaDamagePerSecond;
             counter.text = $"Pizza health: {Mathf.RoundToInt(pizzaHealth)}%";
+
+            // ---- pizza-challenge lost ----
+            if (pizzaHealth <= 0)
+            {
+                carriedItem = PackageType.None;
+                hasPackage = false;
+                counter.text = "Pizza ruined!";
+                AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, transform.position);
+                StartCoroutine(HideMessage());
+            }
         }
         else if (carriedItem == PackageType.IceCream && boost.hasBoost)
         {
             icecreamCold += Time.deltaTime * icecreamDamagePerSecond;
             counter.text = $"Ice-cream temperature: {Mathf.RoundToInt(icecreamCold)}°C";
+            // ---- ice-cream challenge lost ----
+            if (icecreamCold >= 0)
+            {
+                carriedItem = PackageType.None;
+                hasPackage = false;
+                counter.text = "Ice-cream melted!";
+                AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, transform.position);
+                StartCoroutine(HideMessage());
+            }
         }
     }
 
@@ -77,12 +100,21 @@ public class Package : MonoBehaviour
                 counter.text = $"Cool meter: {icecreamCold}°C";
             }
 
-            ItemSFX itemSFX = GetComponent<ItemSFX>();
             // ---- Play sound ----
             if (itemSFX != null && itemSFX.pickupCollectibleSound != null)
             {
                 AudioSource.PlayClipAtPoint(itemSFX.pickupCollectibleSound, collision.transform.position);
             }
+            // ---- searches particle in parent component ----
+            foreach (var particle in GetComponentsInChildren<ParticleSystem>())
+            {
+                if (particle.name == "PizzaShow")
+                {
+                    particle.Play();
+                    break;
+                }
+            }
+            
 
             // ---- trigger vanish animation on the ITEM's animator ----
             if (collision.TryGetComponent<Animator>(out var itemAnimator))
@@ -103,17 +135,13 @@ public class Package : MonoBehaviour
             burgerHit --;
             counter.text = $"Burger Hits: {burgerHit}";
         }
-        // ---- after 3 hits challenge fails ----
+        // ---- after 5 hits challenge fails ----
         if (burgerHit <= 0)
         {
-            // ---- getting component ----
-            Dialogue dialogue = GetComponent<Dialogue>();
-            ItemSFX itemSFX = GetComponent<ItemSFX>();
-
             // ---- losing challenge code ----
             carriedItem = PackageType.None;
             hasPackage = false;
-            burgerHit = 3;
+            burgerHit = 5;
             counter.text = "Burger busted!";
             AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, collision.transform.position);
             StartCoroutine(HideMessage());
