@@ -4,24 +4,27 @@ using Unity.VisualScripting;
 
 public class NPC : MonoBehaviour
 {
-    [Header("Components")]
+    [Header("Components: Animation")]
     [SerializeField] Animator animatorRaccoon;
     [SerializeField] Animator animatorFrog;
     [SerializeField] Animator animatorPenguin;
-    [SerializeField] Dialogue dialogue;
-    //[SerializeField] Dialogue dialoguePenguin;
-    public PackageType wantedItem;
 
-    [Header("Settings")]
+    [Header("Components: Dialogue")]
+    [SerializeField] Dialogue dialogue;
+
+    [Header("Settings: Variables")]
     private bool hasReceivedPackage;
+    public PackageType wantedItem;
 
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         Package playerPackage = collision.GetComponentInParent<Package>();
+        
         // ---------- Check if player (with Package component) collides with this NPC ----------
         if (playerPackage != null && playerPackage.hasPackage && !hasReceivedPackage)
         {
+            
             DeliverPackage(playerPackage);
         }
     }
@@ -33,9 +36,9 @@ public class NPC : MonoBehaviour
             return;
         }
 
+        var itemSFX = playerPackage.GetComponent<ItemSFX>();
         hasReceivedPackage = true;
-
-        // ----
+        AudioSource.PlayClipAtPoint(itemSFX.winChallenge, transform.position);
         if (wantedItem == PackageType.Pizza) // frog
         {
             animatorFrog.SetBool("hasPackage", true);
@@ -43,12 +46,11 @@ public class NPC : MonoBehaviour
             // ---- dialog difference ----
             if (playerPackage.pizzaHealth < 30)
             {
-                dialogue.StartCustomDialogue("This pizza looks really in bad shape. Thanks... I guess.");
+                dialogue.StartCustomDialogue("This pizza looks really in bad shape. \nThanks... I guess.");
             }
             else if (playerPackage.pizzaHealth < 60)
             {
-                dialogue.StartCustomDialogue("It looks...edible.");
-                dialogue.StartCustomDialogue("Thanks.");
+                dialogue.StartCustomDialogue("It looks...edible.\nThanks");
             }
             else
             {

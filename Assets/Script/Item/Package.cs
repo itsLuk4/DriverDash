@@ -2,6 +2,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class Package : MonoBehaviour
 {
@@ -12,31 +13,48 @@ public class Package : MonoBehaviour
     [Header("Float Settings")]
     [SerializeField] float delay = .5f;
 
-    [Header("Challenge settings")]
+    [Header("Challenge settings: Objects")]
     public GameObject challengeBox;
+    public GameObject timerBox;
+
+    [Header("Challenge settings: Text")]
     [SerializeField] internal TextMeshProUGUI counter;
+    [SerializeField] internal TextMeshProUGUI timeCounter;
+
+    [Header("Challenge settings: Variables")]
     internal int burgerHit = 5;
-    internal float pizzaHealth = 100;
-    float pizzaDamagePerSecond = 30;
-    internal float icecreamCold = -100;
-    float icecreamDamagePerSecond = 7;
+    internal float pizzaHealth = 100f;
+    float pizzaDamagePerSecond = 30f;
+    internal float icecreamCold = -100f;
+    float icecreamDamagePerSecond = 7f;
+    float timerLimit = 300f;
 
     [Header("Components")]
     TopDownCarController carController;
     Boosts boost;
-    Dialogue dialogue;
     ItemSFX itemSFX;
+    bool timeOn;
 
     private void Awake()
     {
         carController = GetComponent<TopDownCarController>();
         boost = GetComponent<Boosts>();
-        dialogue = GetComponent<Dialogue>();
         itemSFX = GetComponent<ItemSFX>();
     }
 
     private void FixedUpdate()
     {
+        if (timeOn)
+        {
+            timerLimit -= Time.deltaTime;
+            int minutes = Mathf.FloorToInt(timerLimit / 60);
+            int seconds = Mathf.FloorToInt(timerLimit % 60);
+            timeCounter.text = $"Time left: {minutes}:{seconds:00}";
+        }
+        else
+        {
+            timeCounter.text = "Time is up!";
+        }
         if (carriedItem == PackageType.Pizza && carController.IsTireScreeching
             (out float lateralVelocity, out bool isBraking))
         {
@@ -76,7 +94,8 @@ public class Package : MonoBehaviour
         {
             Debug.Log("Picked up package");
             hasPackage = true;
-            
+            timerBox.SetActive(true);
+            timeOn = true;
 
             if (collision.TryGetComponent<FloatingEffect>(out FloatingEffect type))
             {

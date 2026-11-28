@@ -31,6 +31,7 @@ public class Dialogue : MonoBehaviour
     // when the player can interact
     private bool canInteract = false;
 
+    
     private void Update()                       
     {
         if (canInteract && !isInteracting && Keyboard.current.eKey.isPressed)
@@ -118,7 +119,7 @@ public class Dialogue : MonoBehaviour
         StartCoroutine(WriteLine());
     }
 
-    private void FreezePlayer(bool freeze)
+    public void FreezePlayer(bool freeze)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         driver = player.GetComponent<Driver>();
