@@ -86,9 +86,9 @@ MonoBehaviour:
   NextLinePrompt: {fileID: 0}
   DialogueText: {fileID: 0}
   DialogueLines:
-  - Howdy *ribbit*
-  - I'm dreaming *ribbit* about pizza, today!
-  - Do you have it?
+  - Howdy *ribbit*!
+  - I'm thinking about pizza, today!
+  - Could you bring one?
   TypeSpeed: 0.1
 --- !u!1 &8453192869118486175
 GameObject:

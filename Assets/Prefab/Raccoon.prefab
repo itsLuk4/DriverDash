@@ -280,7 +280,7 @@ MonoBehaviour:
   NextLinePrompt: {fileID: 0}
   DialogueText: {fileID: 0}
   DialogueLines:
-  - H..he..Hey!
+  - H..he..Heeey.
   - Do you have a...
-  - A hamburger, maybe?
+  - Hamburger, maybe?
   TypeSpeed: 0.065

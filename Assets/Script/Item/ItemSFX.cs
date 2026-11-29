@@ -8,4 +8,7 @@ public class ItemSFX : MonoBehaviour
     public AudioClip pickupCollectibleSound;
     public AudioClip loseChallenge;
     public AudioClip winChallenge;
+    public AudioClip timer;
+
 }
+

@@ -267,9 +267,10 @@ GameObject:
   - component: {fileID: 40556128}
   - component: {fileID: 40556130}
   - component: {fileID: 40556129}
+  - component: {fileID: 40556131}
   m_Layer: 0
   m_Name: BlockLeft
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -394,6 +395,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &40556131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40556127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &44269648
 GameObject:
   m_ObjectHideFlags: 0
@@ -470,6 +531,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 44269648}
   m_CullTransparentMesh: 1
+--- !u!1 &56644571
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56644572}
+  m_Layer: 0
+  m_Name: OtherSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &56644572
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56644571}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1309301387}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &57626593
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,9 +845,10 @@ GameObject:
   - component: {fileID: 99559210}
   - component: {fileID: 99559212}
   - component: {fileID: 99559211}
+  - component: {fileID: 99559213}
   m_Layer: 0
   m_Name: BlockRight
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -880,6 +973,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &99559213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99559209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &102482335
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,9 +1243,10 @@ GameObject:
   - component: {fileID: 131863976}
   - component: {fileID: 131863978}
   - component: {fileID: 131863977}
+  - component: {fileID: 131863979}
   m_Layer: 0
   m_Name: BlockBottom3
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1217,6 +1371,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &131863979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131863975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &151872019
 GameObject:
   m_ObjectHideFlags: 0
@@ -6368,9 +6582,10 @@ GameObject:
   - component: {fileID: 212239105}
   - component: {fileID: 212239107}
   - component: {fileID: 212239106}
+  - component: {fileID: 212239108}
   m_Layer: 0
   m_Name: BlockLeft2
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6495,6 +6710,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &212239108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212239104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &247458990
 GameObject:
   m_ObjectHideFlags: 0
@@ -7884,7 +8159,7 @@ GameObject:
   - component: {fileID: 430438514}
   m_Layer: 0
   m_Name: Blockades
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24892,6 +25167,108 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &694904038
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1581614637}
+    m_Modifications:
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -7.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2482671571170372334, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580966943745886076, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623227639217224653, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6247848287910097524, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6290443986122361784, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969644137060721399, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774994045382168250, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8126883394037171182, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Name
+      value: SpeedBoost (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+--- !u!4 &694904039 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+  m_PrefabInstance: {fileID: 694904038}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &711047264
 GameObject:
   m_ObjectHideFlags: 0
@@ -25181,9 +25558,10 @@ GameObject:
   - component: {fileID: 742101428}
   - component: {fileID: 742101430}
   - component: {fileID: 742101429}
+  - component: {fileID: 742101431}
   m_Layer: 0
   m_Name: BlockUpper3
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25308,6 +25686,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &742101431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742101427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &773660138
 GameObject:
   m_ObjectHideFlags: 0
@@ -25325,7 +25763,6 @@ GameObject:
   - component: {fileID: 773660152}
   - component: {fileID: 773660154}
   - component: {fileID: 773660153}
-  - component: {fileID: 773660150}
   m_Layer: 0
   m_Name: Jim Dash
   m_TagString: Player
@@ -25484,19 +25921,6 @@ MonoBehaviour:
   boostMultiplier: 1.5
   respawnTime: 10
   boostDuration: 5
---- !u!210 &773660150
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 773660138}
-  m_Enabled: 1
-  m_SortingLayerID: 1091549875
-  m_SortingLayer: 1
-  m_SortingOrder: 0
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!114 &773660152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25530,8 +25954,12 @@ MonoBehaviour:
   delay: 0.3
   challengeBox: {fileID: 131398168}
   timerBox: {fileID: 1059910241}
+  pizza: {fileID: 2062574518}
+  iceCream: {fileID: 3249899425263952912}
+  hamburger: {fileID: 4659204812289221289}
   counter: {fileID: 1122436874}
   timeCounter: {fileID: 970938788}
+  minHitForce: 2.8
 --- !u!114 &773660154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25548,6 +25976,7 @@ MonoBehaviour:
   pickupCollectibleSound: {fileID: 8300000, guid: d4c926a36eeb7f84f8287db0790cc394, type: 3}
   loseChallenge: {fileID: 8300000, guid: 16ab7ecf793dfe94986cc0bbf283471b, type: 3}
   winChallenge: {fileID: 8300000, guid: 1c5a0b8dc6d5c034aaba2cac0eb3479b, type: 3}
+  timer: {fileID: 8300000, guid: 110dce5dcc1635f4da03305aef9e4050, type: 3}
 --- !u!1 &786698215
 GameObject:
   m_ObjectHideFlags: 0
@@ -25696,6 +26125,7 @@ GameObject:
   - component: {fileID: 790572441}
   - component: {fileID: 790572440}
   - component: {fileID: 790572439}
+  - component: {fileID: 790572443}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -25792,6 +26222,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &790572443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790572438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 1
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &826899555
 GameObject:
   m_ObjectHideFlags: 0
@@ -26242,9 +26696,10 @@ GameObject:
   - component: {fileID: 971956114}
   - component: {fileID: 971956116}
   - component: {fileID: 971956115}
+  - component: {fileID: 971956117}
   m_Layer: 0
   m_Name: BlockBottom
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26369,6 +26824,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &971956117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971956113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &982840356
 GameObject:
   m_ObjectHideFlags: 0
@@ -26491,9 +27006,10 @@ GameObject:
   - component: {fileID: 1015189325}
   - component: {fileID: 1015189327}
   - component: {fileID: 1015189326}
+  - component: {fileID: 1015189328}
   m_Layer: 0
   m_Name: BlockBottom2
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26618,6 +27134,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1015189328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015189324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1033196268
 GameObject:
   m_ObjectHideFlags: 0
@@ -26629,9 +27205,10 @@ GameObject:
   - component: {fileID: 1033196269}
   - component: {fileID: 1033196271}
   - component: {fileID: 1033196270}
+  - component: {fileID: 1033196272}
   m_Layer: 0
   m_Name: BlockUpper2
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26756,6 +27333,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1033196272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033196268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1038969727
 GameObject:
   m_ObjectHideFlags: 0
@@ -27331,9 +27968,10 @@ GameObject:
   - component: {fileID: 1072377312}
   - component: {fileID: 1072377314}
   - component: {fileID: 1072377313}
+  - component: {fileID: 1072377315}
   m_Layer: 0
   m_Name: BlockUpper1
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27458,6 +28096,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1072377315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072377311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1001 &1109158657
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27468,11 +28166,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 27.24
+      value: 28.89
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.11
+      value: -4.88
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27806,7 +28504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1297334525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27960,6 +28658,7 @@ Transform:
   - {fileID: 577023250}
   - {fileID: 159846304}
   - {fileID: 826899557}
+  - {fileID: 56644572}
   m_Father: {fileID: 773660141}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1319529412
@@ -28102,11 +28801,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.81
+      value: 13.9
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.14
+      value: 9.22
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.z
@@ -28336,7 +29035,7 @@ Transform:
   m_GameObject: {fileID: 1418145782}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: -0.03, y: 0, z: 0}
+  m_LocalPosition: {x: -0.29, y: 0, z: 0}
   m_LocalScale: {x: 1.8152012, y: 1.8152012, z: 1.8152012}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28395,7 +29094,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7014995008732243981, guid: 0b41d318556043644809f06b71661e37, type: 3}
+  m_Sprite: {fileID: 1953825599545368599, guid: 3d2004a75df48ee499177ce7f31d2791, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -28666,9 +29365,10 @@ GameObject:
   - component: {fileID: 1474815041}
   - component: {fileID: 1474815042}
   - component: {fileID: 1474815043}
+  - component: {fileID: 1474815044}
   m_Layer: 0
   m_Name: BlockMiddle
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28793,6 +29493,66 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1474815044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474815040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1499060087
 GameObject:
   m_ObjectHideFlags: 0
@@ -33854,7 +34614,9 @@ Transform:
   - {fileID: 1604026150}
   - {fileID: 1324054247}
   - {fileID: 1109158658}
+  - {fileID: 694904039}
   - {fileID: 84230861}
+  - {fileID: 1758018821}
   m_Father: {fileID: 2129847190}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1604026149
@@ -33879,11 +34641,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16.95
+      value: 20.93
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.26
+      value: 2.23
       objectReference: {fileID: 0}
     - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
       propertyPath: m_LocalPosition.z
@@ -33982,9 +34744,10 @@ GameObject:
   - component: {fileID: 1623909518}
   - component: {fileID: 1623909520}
   - component: {fileID: 1623909519}
+  - component: {fileID: 1623909521}
   m_Layer: 0
   m_Name: BlockMiddle4
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34109,6 +34872,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1623909521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623909517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1628569856
 GameObject:
   m_ObjectHideFlags: 0
@@ -34297,7 +35120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1712251147
 RectTransform:
   m_ObjectHideFlags: 0
@@ -34357,6 +35180,140 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712251146}
   m_CullTransparentMesh: 1
+--- !u!1001 &1758018820
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1581614637}
+    m_Modifications:
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.77
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2482671571170372334, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2482671571170372334, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580966943745886076, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580966943745886076, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623227639217224653, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623227639217224653, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 6247848287910097524, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6247848287910097524, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 6290443986122361784, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6290443986122361784, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969644137060721399, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969644137060721399, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774994045382168250, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774994045382168250, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 8126883394037171182, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8126883394037171182, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Name
+      value: SpeedBoost (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856585743425170332, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+--- !u!4 &1758018821 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2401762101308443032, guid: d8167f84aa2994d4b8a13bd037e84007, type: 3}
+  m_PrefabInstance: {fileID: 1758018820}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1767546543
 GameObject:
   m_ObjectHideFlags: 0
@@ -34368,9 +35325,10 @@ GameObject:
   - component: {fileID: 1767546544}
   - component: {fileID: 1767546546}
   - component: {fileID: 1767546545}
+  - component: {fileID: 1767546547}
   m_Layer: 0
   m_Name: BlockMiddle2
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34495,6 +35453,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1767546547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767546543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1778082435
 GameObject:
   m_ObjectHideFlags: 0
@@ -39433,9 +40451,10 @@ GameObject:
   - component: {fileID: 1872760265}
   - component: {fileID: 1872760267}
   - component: {fileID: 1872760266}
+  - component: {fileID: 1872760268}
   m_Layer: 0
   m_Name: BlockMiddle3
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39560,6 +40579,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1872760268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872760264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.03
+    ImpulseType: 1
+    DissipationRate: 0
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 8
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0.06, y: 0.06, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: 
+  UseImpactDirection: 1
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
 --- !u!1 &1896426321
 GameObject:
   m_ObjectHideFlags: 0
@@ -39768,11 +40847,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5640968685390442876, guid: 64e77abcb59393541b618bb49ad57a03, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.43
+      value: 18.83
       objectReference: {fileID: 0}
     - target: {fileID: 5640968685390442876, guid: 64e77abcb59393541b618bb49ad57a03, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.75
+      value: 10.33
       objectReference: {fileID: 0}
     - target: {fileID: 5640968685390442876, guid: 64e77abcb59393541b618bb49ad57a03, type: 3}
       propertyPath: m_LocalPosition.z
@@ -39818,6 +40897,11 @@ PrefabInstance:
 --- !u!4 &2062574517 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5640968685390442876, guid: 64e77abcb59393541b618bb49ad57a03, type: 3}
+  m_PrefabInstance: {fileID: 2062574516}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2062574518 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7365119577021273290, guid: 64e77abcb59393541b618bb49ad57a03, type: 3}
   m_PrefabInstance: {fileID: 2062574516}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2120771487
@@ -40126,11 +41210,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7209791194008598710, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.94
+      value: -1.92
       objectReference: {fileID: 0}
     - target: {fileID: 7209791194008598710, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.02
+      value: 2.16
       objectReference: {fileID: 0}
     - target: {fileID: 7209791194008598710, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}
       propertyPath: m_LocalPosition.z
@@ -40169,6 +41253,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}
+--- !u!1 &3249899425263952912 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6357061537504915428, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}
+  m_PrefabInstance: {fileID: 3249899425263952911}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4659204812289221288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40183,11 +41272,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4869688712424237485, guid: 8650459e679722940937732c617caf92, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.95
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 4869688712424237485, guid: 8650459e679722940937732c617caf92, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.89
+      value: 8.9
       objectReference: {fileID: 0}
     - target: {fileID: 4869688712424237485, guid: 8650459e679722940937732c617caf92, type: 3}
       propertyPath: m_LocalPosition.z
@@ -40226,6 +41315,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8650459e679722940937732c617caf92, type: 3}
+--- !u!1 &4659204812289221289 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4618688963772335837, guid: 8650459e679722940937732c617caf92, type: 3}
+  m_PrefabInstance: {fileID: 4659204812289221288}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5640968685664816081 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7209791194008598710, guid: 625cd84b4f02a1a46a0072c98c6cbb08, type: 3}

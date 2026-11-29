@@ -281,6 +281,7 @@ MonoBehaviour:
   DialogueText: {fileID: 0}
   DialogueLines:
   - Yoooooooo!!
-  - I am craving some, icy goodness!
-  - You have some?!
+  - What's up champ?
+  - Hey, do you have some ice-cream?
+  - It would be wild if you did!
   TypeSpeed: 0.065

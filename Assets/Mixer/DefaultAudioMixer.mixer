@@ -97,6 +97,20 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-4751500898740375131
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 915ec1113ab24d9409cf4646fa61a332
+  m_EffectName: Attenuation
+  m_MixLevel: 13aaa3699947b254f97601fa3e3ba1f4
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-3645813476575736595
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -227,6 +241,7 @@ AudioMixerController:
     - c9f74ba639751fd4e90524792b311fa8
     - 38e26a90f7bbb6e48b1f300e2f313049
     - d51629e8d6f9b5c41a9b8e1c639d05b4
+    - fcd333a85ecd1544dab44a87739d1c36
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -241,6 +256,7 @@ AudioMixerGroupController:
   m_GroupID: 52fa8c5fbcf910540a0f72f803a3a359
   m_Children:
   - {fileID: -8910046500552722345}
+  - {fileID: 2262241972748490765}
   - {fileID: 2551266371745072255}
   - {fileID: 3854510349022773691}
   - {fileID: -6505326411929486601}
@@ -357,6 +373,25 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 5592392151710659457}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &2262241972748490765
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Win
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: fcd333a85ecd1544dab44a87739d1c36
+  m_Children: []
+  m_Volume: 700e99a6de044fd41bd2cfdd6e31f3d9
+  m_Pitch: 8e0a886b2acf2804b8313581099326f0
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -4751500898740375131}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

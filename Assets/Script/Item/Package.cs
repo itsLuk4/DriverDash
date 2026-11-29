@@ -1,8 +1,11 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
-using System.Collections;
-using System;
+using UnityEngine.SceneManagement;
 
 public class Package : MonoBehaviour
 {
@@ -16,25 +19,30 @@ public class Package : MonoBehaviour
     [Header("Challenge settings: Objects")]
     public GameObject challengeBox;
     public GameObject timerBox;
+    public GameObject pizza;
+    public GameObject iceCream;
+    public GameObject hamburger;
 
     [Header("Challenge settings: Text")]
     [SerializeField] internal TextMeshProUGUI counter;
     [SerializeField] internal TextMeshProUGUI timeCounter;
 
     [Header("Challenge settings: Variables")]
+    [SerializeField] internal float minHitForce = 5f;
     internal int burgerHit = 5;
     internal float pizzaHealth = 100f;
-    float pizzaDamagePerSecond = 30f;
+    float pizzaDamagePerSecond = 15f;
     internal float icecreamCold = -100f;
     float icecreamDamagePerSecond = 7f;
-    float timerLimit = 300f;
+    float timerLimit = 180;
+    bool timeOn;
+    bool timerSound = false;
 
     [Header("Components")]
     TopDownCarController carController;
     Boosts boost;
     ItemSFX itemSFX;
-    bool timeOn;
-
+    
     private void Awake()
     {
         carController = GetComponent<TopDownCarController>();
@@ -51,10 +59,22 @@ public class Package : MonoBehaviour
             int seconds = Mathf.FloorToInt(timerLimit % 60);
             timeCounter.text = $"Time left: {minutes}:{seconds:00}";
         }
-        else
+
+        if (pizza == null && hamburger == null && iceCream == null && hasPackage == false && !timerSound)
         {
-            timeCounter.text = "Time is up!";
+            timerSound = true; 
+            AudioSource.PlayClipAtPoint(itemSFX.timer, transform.position);
+            StartCoroutine(HideTimerWin());
         }
+
+        if (timerLimit <= 0 && !timerSound)
+        {
+            timerSound = true;
+            timeCounter.text = "Time is up!";
+            StartCoroutine(HideTimerLose());
+            AudioSource.PlayClipAtPoint(itemSFX.timer, transform.position);
+        }
+
         if (carriedItem == PackageType.Pizza && carController.IsTireScreeching
             (out float lateralVelocity, out bool isBraking))
         {
@@ -68,7 +88,7 @@ public class Package : MonoBehaviour
                 hasPackage = false;
                 counter.text = "Pizza ruined!";
                 AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, transform.position);
-                StartCoroutine(HideMessage());
+                StartCoroutine(HideChallenge());
             }
         }
         else if (carriedItem == PackageType.IceCream && boost.hasBoost)
@@ -82,7 +102,7 @@ public class Package : MonoBehaviour
                 hasPackage = false;
                 counter.text = "Ice-cream melted!";
                 AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, transform.position);
-                StartCoroutine(HideMessage());
+                StartCoroutine(HideChallenge());
             }
         }
     }
@@ -151,8 +171,12 @@ public class Package : MonoBehaviour
     {
         if (hasPackage && carriedItem == PackageType.Burger)
         {
-            burgerHit --;
-            counter.text = $"Burger Hits: {burgerHit}";
+            float force = collision.relativeVelocity.magnitude;
+            if (force >= minHitForce)
+            {
+                burgerHit--;
+                counter.text = $"Burger Hits: {burgerHit}";
+            }
         }
         // ---- after 5 hits challenge fails ----
         if (burgerHit <= 0)
@@ -163,15 +187,29 @@ public class Package : MonoBehaviour
             burgerHit = 5;
             counter.text = "Burger busted!";
             AudioSource.PlayClipAtPoint(itemSFX.loseChallenge, collision.transform.position);
-            StartCoroutine(HideMessage());
+            StartCoroutine(HideChallenge());
         }
     }
 
     // ---- method vanishes challenge box ----
-    public IEnumerator HideMessage()
+    public IEnumerator HideChallenge()
     {
         yield return new WaitForSeconds(1.5f);
         challengeBox.SetActive(false);
+    }
+
+    public IEnumerator HideTimerWin()
+    {
+        timerBox.SetActive(false);
+        yield return new WaitForSeconds(5f);
+        SceneManager.LoadScene(3);
+    }
+
+    public IEnumerator HideTimerLose()
+    {
+        timerBox.SetActive(false);
+        yield return new WaitForSeconds(3f);
+        SceneManager.LoadScene(2);
     }
 
     // ---- Public method to manually reset package state ----
@@ -182,6 +220,7 @@ public class Package : MonoBehaviour
         burgerHit = 5;
         pizzaHealth = 100;
         icecreamCold = -100;
+
     }
 }
 

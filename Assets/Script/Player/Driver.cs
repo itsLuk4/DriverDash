@@ -9,7 +9,6 @@ public class Driver : MonoBehaviour
 {
     [Header("Components")]
     TopDownCarController topDownCarController;
-    Dialogue dialogue;
     [SerializeField] internal GameObject dialogueBox;
 
 

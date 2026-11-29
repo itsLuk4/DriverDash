@@ -64,11 +64,15 @@ public class NPC : MonoBehaviour
             // ---- dialog difference ----
             if (playerPackage.burgerHit == 1)
             {
-                dialogue.StartCustomDialogue("This burger doesn't seem right...");
+                dialogue.StartCustomDialogue("This burger doesn't seem right...\nTry to bring it whole next time?");
+            }
+            else if (playerPackage.burgerHit <= 3)
+            {
+                dialogue.StartCustomDialogue("A bit damaged, but it still looks delicious! Thanks!");
             }
             else
             {
-                dialogue.StartCustomDialogue("Awesome looking burger!");
+                dialogue.StartCustomDialogue("Awesome looking burger! Thank you!");
             }
             
         }
@@ -91,7 +95,7 @@ public class NPC : MonoBehaviour
             }
         }
 
-        StartCoroutine(playerPackage.HideMessage());
+        StartCoroutine(playerPackage.HideChallenge());
         Debug.Log("Package delivered to NPC");
         playerPackage.ResetPackage();
     }
